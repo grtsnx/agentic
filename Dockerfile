@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 
 # LiveKit RTC ships glibc bindings; Alpine/musl cannot load them.
-FROM oven/bun:1.4.3@sha256:ec06c3b6cea04192ae6770c434f668ca41d343ad19fa6472216c7b48be39c598 AS dependencies
+FROM oven/bun:1.4.5@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 AS dependencies
 WORKDIR /app
 COPY package.json bun.lock ./
 RUN --mount=type=cache,id=agentic-bun,target=/root/.bun/install/cache,sharing=locked bun install --frozen-lockfile
@@ -11,7 +11,7 @@ COPY nest-cli.json tsconfig.json tsconfig.build.json ./
 COPY src ./src
 RUN bun run build
 
-FROM oven/bun:1.4.3@sha256:ec06c3b6cea04192ae6770c434f668ca41d343ad19fa6472216c7b48be39c598 AS production-dependencies
+FROM oven/bun:1.4.5@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 AS production-dependencies
 WORKDIR /app
 COPY package.json bun.lock ./
 RUN --mount=type=cache,id=agentic-bun,target=/root/.bun/install/cache,sharing=locked bun install --frozen-lockfile --production
