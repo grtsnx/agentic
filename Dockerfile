@@ -16,7 +16,7 @@ WORKDIR /app
 COPY package.json bun.lock ./
 RUN --mount=type=cache,id=agentic-bun,target=/root/.bun/install/cache,sharing=locked bun install --frozen-lockfile --production
 
-FROM node:26.12.1-bookworm-slim@sha256:28147155d47dc31abe0a46e0d12b59b2fb3d0a2dcc5dc65fce76a074180b16fe AS runtime
+FROM node:26.14.0-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c AS runtime
 ENV NODE_ENV=production \
     PORT=3000
 WORKDIR /app
